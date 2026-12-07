@@ -72,8 +72,8 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      <div className="min-h-screen overflow-x-hidden bg-white text-black">
-        <div className="bg-white">
+      <div className="min-h-screen overflow-x-clip bg-white text-black">
+        <div className="sticky top-0 z-50 bg-white shadow-sm">
           <PromoBar />
 
           <Navbar

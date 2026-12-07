@@ -27,9 +27,10 @@ export default function Navbar({
   const currentLinks = isKidsPage ? kidsLinks : womenLinks
 
   return (
-    <header className="bg-white">
+    <header className="sticky top-0 z-[100] bg-white shadow-sm">
       <div className="flex items-center gap-5 border-b border-gray-200 px-5 py-4 lg:px-8">
         <button
+          type="button"
           onClick={() => setMenuOpen(!menuOpen)}
           className="text-2xl lg:hidden"
           aria-label="Open menu"
@@ -85,12 +86,14 @@ export default function Navbar({
           <SearchIcon />
 
           <span className="ml-2">
-            Search within {isKidsPage ? 'Kids' : "Women's"} Clothing
+            Search within{' '}
+            {isKidsPage ? 'Kids' : "Women's"} Clothing
           </span>
         </div>
 
         <div className="ml-auto flex items-center gap-4 text-black">
           <button
+            type="button"
             className="hidden text-xs sm:block"
             aria-label="Select region"
           >
@@ -98,6 +101,7 @@ export default function Navbar({
           </button>
 
           <button
+            type="button"
             className="hidden sm:block"
             aria-label="Recently viewed"
           >
@@ -105,6 +109,7 @@ export default function Navbar({
           </button>
 
           <button
+            type="button"
             className="hidden sm:block"
             aria-label="Account"
           >
@@ -112,6 +117,7 @@ export default function Navbar({
           </button>
 
           <button
+            type="button"
             className="hidden sm:block"
             aria-label="Wishlist"
           >
@@ -119,6 +125,7 @@ export default function Navbar({
           </button>
 
           <button
+            type="button"
             onClick={onCartClick}
             className="relative"
             aria-label={`Shopping bag with ${cartCount} items`}
