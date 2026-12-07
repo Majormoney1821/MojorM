@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react'
-import CategoryNav from '../component/CategoryNav.jsx'
 import FilterSidebar from '../component/FilterSidebar.jsx'
 import ProductGrid from '../component/ProductGrid.jsx'
 import { products } from '../data/products.js'
@@ -57,27 +56,13 @@ export default function CategoryPage({
     }
 
     return sortedProducts
-  }, [category, department, filters, sort])
+  }, [department, category, filters, sort])
 
-  const title = categoryNames[category] || 'Products'
-  const departmentName =
-    department === 'women' ? 'Women' : 'Kids'
+  const pageTitle = categoryNames[category] || 'Products'
 
   return (
-    <main className="min-h-screen bg-white px-4 py-8 lg:px-8">
+    <main className="bg-white px-4 py-6 lg:px-8">
       <div className="mx-auto max-w-[1600px]">
-        <div className="mb-6">
-          <p className="text-xs font-bold uppercase tracking-[0.2em]">
-            {departmentName} / Shop
-          </p>
-
-          <h1 className="mt-3 text-4xl font-black uppercase sm:text-5xl">
-            {title}
-          </h1>
-        </div>
-
-        <CategoryNav department={department} />
-
         <button
           type="button"
           onClick={() => setMobileFiltersOpen(true)}
@@ -87,7 +72,7 @@ export default function CategoryPage({
         </button>
 
         {mobileFiltersOpen && (
-          <div className="fixed inset-0 z-50 bg-black/50 lg:hidden">
+          <div className="fixed inset-0 z-[100] bg-black/50 lg:hidden">
             <div className="h-full w-[85%] overflow-y-auto bg-white p-5">
               <div className="mb-6 flex items-center justify-between border-b pb-5">
                 <h2 className="text-lg font-bold uppercase">
@@ -120,25 +105,33 @@ export default function CategoryPage({
           </div>
         )}
 
-        <div className="mt-8 grid gap-10 lg:grid-cols-[220px_1fr]">
-          <aside className="hidden lg:block">
-            <FilterSidebar
-              filters={filters}
-              setFilters={setFilters}
-              department={department}
-            />
+        <div className="mt-6 grid gap-8 lg:h-[calc(100dvh-260px)] lg:min-h-0 lg:grid-cols-[220px_minmax(0,1fr)] lg:overflow-hidden">
+          {/* FILTER AREA */}
+          <aside className="hidden min-h-0 overflow-y-auto pr-3 lg:block">
+            <div className="pb-10">
+              <p className="mb-5 text-xs font-bold uppercase">
+                Refine by
+              </p>
+
+              <FilterSidebar
+                filters={filters}
+                setFilters={setFilters}
+                department={department}
+              />
+            </div>
           </aside>
 
-          <section>
+          {/* PRODUCT AREA */}
+          <section className="min-h-0 min-w-0 overflow-y-auto overscroll-contain pr-1">
             <div className="mb-8 flex flex-col justify-between gap-5 border-b border-black pb-5 sm:flex-row sm:items-end">
               <div>
                 <p className="text-xs text-gray-500">
                   {filteredProducts.length} products
                 </p>
 
-                <h2 className="mt-2 text-2xl font-black uppercase">
-                  {title}
-                </h2>
+                <h1 className="mt-2 text-3xl font-black uppercase">
+                  {pageTitle}
+                </h1>
               </div>
 
               <label className="flex items-center gap-2 text-xs uppercase">
@@ -169,7 +162,7 @@ export default function CategoryPage({
                 </p>
 
                 <p className="mt-2 text-sm text-gray-500">
-                  This category does not have products yet.
+                  There are no products in this category yet.
                 </p>
               </div>
             ) : (
